@@ -11,10 +11,12 @@ composer require baserproject/baser-core
 
 ## Application クラスの修正
 
-`Application::bootstrap()` に次の行を追記します。
+`Application` クラスで、 `BcApplication` クラスを継承するように変更します。
 
 ```
-$this->addPlugin('BaserCore');
+class Application extends \BaserCore\BcApplication
+{
+}
 ```
 
 　
@@ -26,3 +28,14 @@ $this->addPlugin('BaserCore');
 bin/cake migrations migrate --plugin BaserCore
 bin/cake migrations seed --plugin BaserCore
 ```  
+
+## ブラウザで表示を確認する
+
+ブラウザで次のURLをリクエストして表示を確認します。
+
+https://host-name/baser/admin/users/login
+
+メールアドレスとパスワードを入力し管理画面にログインします。
+
+- ユーザー名：admin@example.com
+- パスワード：password
