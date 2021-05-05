@@ -34,7 +34,9 @@ bin/cake migrations seed --plugin BaserCore
 
 ブラウザで次のURLをリクエストして表示を確認します。
 
+```
 https://your-host-name/baser/admin/users/login
+```
 
 メールアドレスとパスワードを入力し管理画面にログインします。
 
