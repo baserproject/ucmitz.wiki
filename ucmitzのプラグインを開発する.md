@@ -20,7 +20,7 @@ composerでの有効化や `dumpautoload` は不要です。インストール�
 　
 ## 表示を確認
 
-`https://host/baser/plugin-name/controller_name/action_name` でアクセスできます。
+`https://your-host-name/baser/plugin-name/controller_name/action_name` でアクセスできます。
 
 　
 ## テーブルを利用する場合
