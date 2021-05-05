@@ -42,3 +42,8 @@ https://your-host-name/baser/admin/users/login
 
 - ユーザー名：admin@example.com
 - パスワード：password
+
+　
+## ucmitzのプラグインを開発する
+
+[[ucmitzのプラグインを開発する]] を参照してください。
