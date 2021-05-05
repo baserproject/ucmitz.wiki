@@ -29,11 +29,12 @@ bin/cake migrations migrate --plugin BaserCore
 bin/cake migrations seed --plugin BaserCore
 ```  
 
+　
 ## ブラウザで表示を確認する
 
 ブラウザで次のURLをリクエストして表示を確認します。
 
-https://host-name/baser/admin/users/login
+https://your-host-name/baser/admin/users/login
 
 メールアドレスとパスワードを入力し管理画面にログインします。
 
