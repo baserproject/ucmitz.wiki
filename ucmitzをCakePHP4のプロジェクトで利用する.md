@@ -13,7 +13,7 @@ composer require baserproject/baser-core
 
 `Application::bootstrap()` で、次の行を追加します。
 
-```
+```php
 $this->addPlugin('BaserCore');
 ```
 
