@@ -8,7 +8,8 @@ ucmitz を利用すると、簡単に認証がかかったリッチな管理画�
 また、 `BcAdminAppController` を継承します。
 
 ```php
-/src/Controller/Admin/YourController.php
+// /src/Controller/Admin/YourController.php
+
 namespace App\Controller\Admin;
 class YourController extends \BaserCore\Controller\Admin\BcAdminAppController
 {
@@ -32,5 +33,7 @@ class YourController extends \BaserCore\Controller\Admin\BcAdminAppController
 
 `https://your-host-name/baser/admin/your/index` でアクセスできます。
 
-　
+プラグインの場合は
+
+`https://your-host-name/baser/admin/your-plugin/your/index` となります。　
 
