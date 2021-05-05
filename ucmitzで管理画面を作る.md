@@ -6,10 +6,16 @@ ucmitz を利用すると、簡単に認証がかかったリッチな管理画�
 管理画面を実装する Controller は、`Admin` ディレクトリ内に配置します。
 
 また、 `BcAdminAppController` を継承します。
+
 ```php
 /src/Controller/Admin/YourController.php
-class YourController extends BaserCore\Controller\Admin\BcAdminAppController
+namespace App\Controller\Admin;
+class YourController extends \BaserCore\Controller\Admin\BcAdminAppController
 {
+    public function index()
+    {
+
+    }
 }
 ```
 　
@@ -18,13 +24,13 @@ class YourController extends BaserCore\Controller\Admin\BcAdminAppController
 管理画面を実装する Template は、`Admin` ディレクトリ内に配置します。
 
 ```php
-/src/template/Admin/YourController/action_name.php
+/src/template/Admin/Your/index.php
 ```
 
 　
 ## 表示を確認
 
-`https://host/baser/admin/controller_name/action_name` でアクセスできます。
+`https://your-host-name/baser/admin/your/index` でアクセスできます。
 
 　
 
