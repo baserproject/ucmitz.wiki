@@ -1,7 +1,7 @@
 ucmitz を利用すると、簡単に認証がかかったリッチな管理画面を作成することができます。
 
 　　
-## Controller の配置と変更
+## Controller の配置
 
 管理画面を実装する Controller は、`Admin` ディレクトリ内に配置します。
 
