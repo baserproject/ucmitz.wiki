@@ -59,7 +59,7 @@ class YourController extends \BaserCore\Controller\Admin\BcAdminAppController
 　
 ### 表示を確認
 
-`https://your-host-name/baser/admin/your-plugin/your/index` となります。　
+`https://your-host-name/baser/admin/your-plugin/your/index` でアクセスできます。　
 
 　
 ## テーブルを利用する場合
