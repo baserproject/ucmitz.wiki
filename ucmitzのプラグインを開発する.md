@@ -38,7 +38,7 @@ bin/cake bake migration_snapshot Initial --plugin MyPlugin
 　
 ## インストール処理
 
-インストール時に、マイグレーションファイルの読み込み以外に何らかの処理を行いたい場合は、Plugin クラスに記述します。
+プラグインのインストール時に、マイグレーションファイルの読み込み以外に何らかの処理を行いたい場合は、Plugin クラスに記述します。
 
 ```php
 class Plugin extends \BaserCore\BcPlugin
@@ -51,3 +51,18 @@ class Plugin extends \BaserCore\BcPlugin
 }
 ```
 
+　
+## アンインストール処理
+
+プラグインの削除時に、マイグレーションファイルの読み込み以外に何らかの処理を行いたい場合は、Plugin クラスに記述します。
+
+```php
+class Plugin extends \BaserCore\BcPlugin
+{
+    public function uninstall($options = []) : bool
+    {
+        // ここに必要なアンインストール処理を記述
+        return parent::uninstall($options);
+    }
+}
+```
