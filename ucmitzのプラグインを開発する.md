@@ -57,7 +57,7 @@ class YourController extends \BaserCore\Controller\Admin\BcAdminAppController
 ```
 
 　
-## 表示を確認
+### 表示を確認
 
 `https://your-host-name/baser/admin/your-plugin/your/index` となります。　
 
