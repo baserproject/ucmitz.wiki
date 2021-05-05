@@ -11,12 +11,10 @@ composer require baserproject/baser-core
 
 ## Application クラスの修正
 
-`Application` クラスで、 `BcApplication` クラスを継承するように変更します。
+`Application::bootstrap()` で、次の行を追加します。
 
 ```
-class Application extends \BaserCore\BcApplication
-{
-}
+$this->addPlugin('BaserCore');
 ```
 
 　
