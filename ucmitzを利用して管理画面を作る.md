@@ -1,7 +1,7 @@
 独自の Webアプリケーションを ucmitz を利用して開発すると、簡単にログイン認証付きのリッチな管理画面を作成することができます。
 
 　
-### Controller の配置
+## Controller の配置
 
 管理画面を実装する Controller は、`Admin` ディレクトリ内に配置します。
 
@@ -21,7 +21,7 @@ class YourController extends \BaserCore\Controller\Admin\BcAdminAppController
 ```
 
 　
-### Template の配置
+## Template の配置
 
 管理画面を実装する Template は、`Admin` ディレクトリ内に配置します。
 
@@ -30,7 +30,7 @@ class YourController extends \BaserCore\Controller\Admin\BcAdminAppController
 ```
 
 　
-### 表示を確認
+## 表示を確認
 
 `https://your-host-name/baser/admin/your/index` でアクセスできます。　
 
