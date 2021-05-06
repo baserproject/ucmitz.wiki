@@ -35,7 +35,7 @@ bin/cake migrations seed --plugin BaserCore
 ブラウザで次のURLをリクエストして表示を確認します。
 
 ```
-https://your-host-name/baser/admin/users/login
+https://your-host-name/baser/admin/baser-core/users/login
 ```
 
 メールアドレスとパスワードを入力し管理画面にログインします。
@@ -44,6 +44,9 @@ https://your-host-name/baser/admin/users/login
 - パスワード：password
 
 　
-## ucmitzのプラグインを開発する
+## ucmitzを開発に利用する
 
-[[ucmitzのプラグインを開発する]] を参照してください。
+次のドキュメントを参考にしてください。
+
+- [[ucmitzを利用して管理画面を作る]]
+- [[ucmitzのプラグインを開発する]]
