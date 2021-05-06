@@ -1,6 +1,4 @@
-独自の Webアプリケーションを ucmitz のプラグインとして開発すると、簡単にログイン認証付きのリッチな管理画面を作成することができます。
-
-また、管理画面での有効化や無効化が行え、インストーラーやアンインストーラーを実装することができます。
+独自の Webアプリケーションを ucmitz のプラグインとして開発すると、管理画面での有効化や無効化が行え、インストーラーやアンインストーラーを実装することができます。
 
 　
 ## Plugin クラスの変更
@@ -24,42 +22,6 @@ composerでの有効化や `dumpautoload` は不要です。インストール�
 
 `https://your-host-name/baser/plugin-name/controller_name/action_name` でアクセスできます。  
 ※ もちろん独自のルーティングを記述することにより独自のルールでアクセスさせることもできます。
-
-　
-## 管理画面を作成する
-
-### Controller の配置
-
-管理画面を実装する Controller は、`Admin` ディレクトリ内に配置します。
-
-また、 `BcAdminAppController` を継承します。
-
-```php
-// /plugins/YourPlugin/src/Controller/Admin/YourController.php
-
-namespace YourPlugin\Controller\Admin;
-class YourController extends \BaserCore\Controller\Admin\BcAdminAppController
-{
-    public function index()
-    {
-
-    }
-}
-```
-
-　
-### Template の配置
-
-管理画面を実装する Template は、`Admin` ディレクトリ内に配置します。
-
-```php
-/plugins/YourPlugin/templates/Admin/Your/index.php
-```
-
-　
-### 表示を確認
-
-`https://your-host-name/baser/admin/your-plugin/your/index` でアクセスできます。　
 
 　
 ## テーブルを利用する場合
