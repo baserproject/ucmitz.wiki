@@ -14,7 +14,8 @@ https://localhost/baser/api/baser-core/users/login.json
 
 ```
 {
-"token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJiYXNlciIsInN1YiI6MSwiZXhwIjoxNjIyNTQ5MTYyfQ.CCiO_8_U5h98pbSLNIsWZsc591iQDEHMq8G75jPY-5yhVnGguUXl09Ie0Xm474o12Imij9Yo_7VbXt6DrOwhsbdvUq0iLKAOk8C5UmdKL2Tvx_7-TtUN0gkBTnMHD8YOFncUsWo8xrT0zBVd2h9YwaeYQwX5unBU0sgIzpmkMJo"
+"access_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJiYXNlciIsInN1YiI6MSwiZXhwIjoxNjIyNTQ5MTYyfQ.CCiO_8_U5h98pbSLNIsWZsc591iQDEHMq8G75jPY-5yhVnGguUXl09Ie0Xm474o12Imij9Yo_7VbXt6DrOwhsbdvUq0iLKAOk8C5UmdKL2Tvx_7-TtUN0gkBTnMHD8YOFncUsWo8xrT0zBVd2h9YwaeYQwX5unBU0sgIzpmkMJo",
+"refresh_token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaF90b2tlbiIsImlzcyI6ImJhc2VyIiwic3ViIjoxLCJleHAiOjE2MjM3OTY2MTF9.FukBypi80cftxf-zQOXVILchol6RIQtsCQ3ujrLNZTlFtUcR8nX7mxuwXs0pt4JzEjWJQNjjBxa7KZuhvPbYxBqqN1xbeAwo7x-FrkixA_5SojAMp9Db9Bz9dIDrpEBd46IC2FJuATv5qKrCnkdaziqbdSmgmheRdcSbHgFPy-k"
 }
 ```
 
@@ -27,7 +28,7 @@ APIへのアクセスは次のURL構成でアクセスします。
 https://localhost/baser/api/baser-core/controller_name/action_name.json
 ```
 
-アクセスする際には、ヘッダーに `Authorization` パラメーターとして、ログインAPIで取得したトークンを埋め込みます。
+アクセスする際には、ヘッダーに `Authorization` パラメーターとして、ログインAPIで取得した `access_token` を埋め込みます。
 
 もしくは、クエリパラメーターにトークンを引き渡すことでもアクセス可能です。
 
@@ -38,17 +39,18 @@ https://localhost/baser/api/baser-core/controller_name/action_name.json?token=ey
 　
 ## リフレッシュトークンの取得
 
-トークンの有効期限はデフォルトで60秒です。定期的に新しいトークンの取得が必要です。新しいトークンを取得する場合は、次のURLより取得します。
+アクセストークンの有効期限はデフォルトで30分です。アクセストークンの有効期限が切れた場合は、リフレッシュトークンを利用することで新しいアクセストークンを取得することができます。新しいトークンを取得する場合は、次のURLより取得します。
 
 ```
 https://localhost/baser/api/baser-core/users/refresh_token.json
 ```
-通常のAPIと同樣に、ヘッダーかクエリパラメーターに有効なトークンを仕込みます。トークンの有効期限が切れた場合は、再度、ログインが必要です。
+通常のAPIと同樣に、ヘッダーかクエリパラメーターに有効なリフレッシュトークンを仕込みます。リフレッシュトークンの有効期限が切れた場合は、再度、ログインが必要です。  
+リフレッシュトークンの有効期限はデフォルトで14日間です。
 
 　
 ## トークンの有効期限を変更する
 
-`Configure` で、 `Jwt.expire` の値を書き換えることで有効期限を変更できます。デフォルトは、60（秒）です。
+`Configure` で、 `Jwt.accessTokenExpire` や、 `Jwt.refreshTokenExpire` の値を書き換えることで有効期限を変更できます。
 
 　
 ## API用のコントローラーを開発する
