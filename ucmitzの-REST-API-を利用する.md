@@ -3,8 +3,8 @@ ucmitz では、REST API を利用してアプリケーションを開発する�
 　
 ## ログインAPI とトークン取得
 
-
-次のURLに、POSTで、email と password を送信します。
+認証には、JWTを利用しており、APIにアクセスするためには、ログインをしてトークンを取得する必要があります。
+トークンを取得するためには、次のURLに、POSTで、email と password を送信します。
 
 ```
 https://localhost/baser/api/baser-core/users/login.json
@@ -36,5 +36,39 @@ https://localhost/baser/api/baser-core/controller_name/action_name.json?token=ey
 ```
 
 　
+## リフレッシュトークンの取得
+
+トークンの有効期限はデフォルトで60秒です。定期的に新しいトークンの取得が必要です。新しいトークンを取得する場合は、次のURLより取得します。
+
+```
+https://localhost/baser/api/baser-core/users/refresh_token.json
+```
+通常のAPIと同樣に、ヘッダーかクエリパラメーターに有効なトークンを仕込みます。トークンの有効期限が切れた場合は、再度、ログインが必要です。
+
+　
+## トークンの有効期限を変更する
+
+`Configure` で、 `Jwt.expire` の値を書き換えることで有効期限を変更できます。デフォルトは、60（秒）です。
+
+　
+## API用のコントローラーを開発する
+
+プラグインで、API用のコントローラーを開発する場合は、 Controller 内に、Api フォルダを作成してその中にコントローラーを作成し、 `BaserCore\Controller\Api\BcApiController` を継承することをおすすめします。  
+`BcApiController` を継承することで、簡単に JWT認証を実装することができ、次のURLでアクセスすることができます。
+
+```
+https://localhost/baser/api/plugin-name/controller_name/action_name.json
+```
+
+　
 ## 特定のアクションを認証対象から外す
 
+特定のアクションを認証なしでアクセスできるようにするためには、 `initialize` メソッドで許可するメソッドを定義します。
+
+```
+public function initialize(): void
+{
+    parent::initialize();
+    $this->Authentication->allowUnauthenticated(['allowed_action_name']);
+}
+```
