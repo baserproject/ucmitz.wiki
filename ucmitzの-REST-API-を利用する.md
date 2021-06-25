@@ -74,3 +74,12 @@ public function initialize(): void
     $this->Authentication->allowUnauthenticated(['allowed_action_name']);
 }
 ```
+
+　
+## REST API を利用してアプリケーションを開発する
+
+vue.js で作成した SPA（シングルページアプリケーション）のサンプルアプリケーションを BcSample プラグインとして提供しています。  
+READMEを参考にしてみてください。
+
+[BcSample SPA README](https://github.com/baserproject/ucmitz/blob/dev/plugins/BcSample/webroot/spa/README.md)
+
