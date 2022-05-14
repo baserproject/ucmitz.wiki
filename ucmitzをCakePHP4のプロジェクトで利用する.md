@@ -7,6 +7,10 @@ CakePHP4で開発しているあなたのアプリケーションで、ucmitz �
 
 ```
 composer require baserproject/baser-core
+
+# 開発版の場合
+# `composer.json` に `"minimum-stability": "dev"` を追加した上で次を実行
+composer require baserproject/baser-core:^2.0-dev --with-all-dependencies
 ```
 
 　
@@ -59,8 +63,8 @@ https://your-host-name/baser/admin/baser-core/users/login
 
 メールアドレスとパスワードを入力し管理画面にログインします。
 
-- ユーザー名：admin@example.com
-- パスワード：password
+- ユーザー名：admin
+- パスワード：basercms
 
 　
 ## ucmitzを開発に利用する
