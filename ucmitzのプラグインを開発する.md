@@ -11,6 +11,7 @@ class Plugin extends BaserCore\BcPlugin
 }
 ```
 
+　
 ## config ファイルの作成
 `/config.php` を作成し、プラグインの情報を記述します。
 
@@ -86,7 +87,7 @@ class Plugin extends \BaserCore\BcPlugin
 }
 ```
 
- 
+ 　
 ## サービスクラスを利用する場合
 ### サービスクラス名
 テーブルに紐づくサービスクラスの場合は、`PagesService` のように複数形の名称を推奨しています。
