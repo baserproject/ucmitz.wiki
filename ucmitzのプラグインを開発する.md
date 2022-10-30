@@ -1,7 +1,7 @@
 独自の Webアプリケーションを ucmitz のプラグインとして開発すると、管理画面での有効化や無効化が行え、インストーラーやアンインストーラーを実装することができます。
 
 　
-## Plugin クラスの変更
+## Plugin クラス作成
 
 `/src/Plugin.php` について、 `BcPlugin` を継承します。
 
@@ -10,6 +10,24 @@ class Plugin extends BaserCore\BcPlugin
 {
 }
 ```
+
+## config ファイルの作成
+`/config.php` を作成し、プラグインの情報を記述します。
+
+```php
+return [
+    'type' => 'Plugin',
+    'title' => __d('baser', 'SPAサンプル'),
+    'description' => __d('baser', 'SPAのサンプルプラグインです'),
+    'author' => 'baserCMS User Community',
+    'url' => 'https://basercms.net',
+    'installMessage' => ''
+];
+```
+
+テーマとして作成する場合は、`type` に `Theme` と記述します。
+そうする事で、テーマ管理にて認識されるようになります。
+
 
 　
 ## プラグインを有効化
@@ -64,6 +82,26 @@ class Plugin extends \BaserCore\BcPlugin
     {
         // ここに必要なアンインストール処理を記述
         return parent::uninstall($options);
+    }
+}
+```
+
+ 
+## サービスクラスを利用する場合
+### サービスクラス名
+テーブルに紐づくサービスクラスの場合は、`PagesService` のように複数形の名称を推奨しています。
+
+### サービスプロバイダ名
+サービスを読み込むためのサービスプロバイダは、 `{PluginName}ServiceProvider` の名称を推奨しています。
+
+### サービスプロバイダの追加
+サービスプロバイダを準備したら、`Plugin` クラスにて忘れないようにコンテナに追加しておきます。
+```php
+class Plugin extends BcPlugin
+{
+    public function services(ContainerInterface $container): void
+    {
+        $container->addServiceProvider(new BcContentLinkServiceProvider());
     }
 }
 ```
