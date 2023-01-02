@@ -1,5 +1,8 @@
 ucmitz では、REST API を利用してアプリケーションを開発することができます。
 
+## API の有効化
+`config/.env` 内の、`USE_API` を `true` に設定します。
+
 　
 ## ログインAPI とトークン取得
 
