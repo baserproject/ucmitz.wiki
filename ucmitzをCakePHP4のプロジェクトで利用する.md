@@ -17,7 +17,7 @@ composer require baserproject/baser-core:^2.0-dev --with-all-dependencies
 
 ## Application にプラグインを追加する
 
-`Application::bootstrap()` で、次の行を追加します。
+次のコマンドを実行すると、`Application::bootstrap()` に、BaserCore プラグインを読み込むコードが追加されます。
 
 ```shell
 bin/cake plugin load BaserCore
