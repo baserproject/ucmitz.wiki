@@ -15,56 +15,36 @@ composer require baserproject/baser-core:^2.0-dev --with-all-dependencies
 
 　
 
-## Application クラスの修正
+## Application にプラグインを追加する
 
 `Application::bootstrap()` で、次の行を追加します。
 
-```php
-$this->addPlugin('BaserCore');
+```shell
+bin/cake plugin load BaserCore
 ```
 
 　
-## データベースのマイグレーションを実行
+## インストーラーを起動する
 
-次のコマンドを実行してデータベースを初期化します。
+ブラウザでインストーラーにアクセスします。
 
 ```
-bin/cake migrations migrate --plugin BaserCore
-bin/cake migrations seed --plugin BaserCore
+https://your-host-name/install
 ```  
 
 　
-## プラグインのアセット用のシンボリックリンクを作成する
+## インストールを実行する
 
-プラグインのアセット（CSS / Javascript / img）は、プログラム経由で呼び出すこととなり、多くのアセットを読み込む場合にいくつもプロセスが立ち上がり負荷がかかってしまいますので、次のコマンドを実行してシンボリックリンクを作成し、表示速度を向上します。
-
-```
-bin/cake plugin assets symlink
-```
+インストーラーの指示に従ってインストールを実行します。
 
 　
-## JWT用の秘密鍵と公開鍵を作成する
+## 管理画面を開く
 
-REST API を利用する場合は、デフォルトで JWTを利用する仕様となっていますので、次のコマンドを実行し秘密鍵と公開鍵を作成しておきます。
-
-```
-openssl genrsa -out config/jwt.key 1024
-openssl rsa -in config/jwt.key -outform PEM -pubout -out config/jwt.pem
-```
-
-　
-## ブラウザで表示を確認する
-
-ブラウザで次のURLをリクエストして表示を確認します。
+インストーラーで登録したメールアドレスとパスワードを入力し管理画面にログインします。
 
 ```
 https://your-host-name/baser/admin/baser-core/users/login
 ```
-
-メールアドレスとパスワードを入力し管理画面にログインします。
-
-- ユーザー名：admin
-- パスワード：basercms
 
 　
 ## ucmitzを開発に利用する
