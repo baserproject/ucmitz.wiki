@@ -70,7 +70,7 @@ https://localhost/baser/api/plugin-name/controller_name/action_name.json
 
 特定のアクションを認証なしでアクセスできるようにするためには、 `initialize` メソッドで許可するメソッドを定義します。
 
-```
+```php
 public function initialize(): void
 {
     parent::initialize();
@@ -81,7 +81,7 @@ public function initialize(): void
 ## メソッドの中で、認証が必要なAPIを利用可能かどうかを判定する
 
 次のメソッドでログイン状態、かつ、 `USE_CORE_ADMIN_API` が有効になっているかを確認する事ができます。
-```
+```php
 if($this->isAdminApiEnabled()) {
     // 処理を記述
 }
