@@ -84,5 +84,5 @@ public function initialize(): void
 vue.js で作成した SPA（シングルページアプリケーション）のサンプルアプリケーションを BcSample プラグインとして提供しています。  
 READMEを参考にしてみてください。
 
-[BcSample SPA README](https://github.com/baserproject/ucmitz/blob/dev/plugins/BcSample/webroot/spa/README.md)
+[BcSample SPA README](https://github.com/baserproject/ucmitz/blob/dev/plugins/BcSpaSample/README.md)
 
