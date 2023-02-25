@@ -82,8 +82,8 @@ public function initialize(): void
 
 次のメソッドでログイン状態、かつ、 `USE_CORE_ADMIN_API` が有効になっているかを確認する事ができます。
 ```php
-if($this->isAdminApiEnabled()) {
-    // 処理を記述
+if(!$this->isAdminApiEnabled()) {
+    throw new ForbiddenException()
 }
 ```
 
