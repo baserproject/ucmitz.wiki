@@ -78,6 +78,15 @@ public function initialize(): void
 }
 ```
 
+## メソッドの中で、認証が必要なAPIを利用可能かどうかを判定する
+
+次のメソッドでログイン状態、かつ、 `USE_CORE_ADMIN_API` が有効になっているかを確認する事ができます。
+```
+if($this->isAdminApiEnabled()) {
+    // 処理を記述
+}
+```
+
 　
 ## REST API を利用してアプリケーションを開発する
 
